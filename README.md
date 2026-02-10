@@ -7,7 +7,7 @@ All data is stored locally using **Browser LocalStorage**, ensuring privacy, spe
 
 ## 🌐 Live Demo
 
-🔗 **Live Demo:** https://sjm2006.github.io/AceMyStudy/  
+🔗 **Live Demo:** https://sjm2006.github.io/Ace-MyStudy/  
 *(Works 100% offline after loading once)*
 
 ---
