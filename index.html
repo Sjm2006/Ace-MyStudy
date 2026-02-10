@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ultimate Offline Smart Study Planner with Perfect Dark Theme & Advanced Features">
+    <title>AceMyStudy by SJM | Intelligent Offline Study Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-light">
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Animated Background -->
+        <div class="animated-bg">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="particle particle-1"></div>
+            <div class="particle particle-2"></div>
+            <div class="particle particle-3"></div>
+            <div class="particle particle-4"></div>
+        </div>
+
+        <!-- Header with Stats -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <div class="logo-brain">🧠</div>
+                        <div class="logo-text">
+                            <h1>Ace My Study<span class="logo-highlight"> Study</span></h1>
+                            <div class="logo-subtitle">Intelligent Study Planning</div>
+                        </div>
+                    </div>
+                    <div class="header-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-brain"></i></div>
+                            <div class="stat-value" id="focus-score">0</div>
+                            <div class="stat-label">Focus Score</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-medal"></i></div>
+                            <div class="stat-value" id="streak-count">0</div>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="stat-value" id="completion-rate">0%</div>
+                            <div class="stat-label">Completion Rate</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="motivation-banner">
+                    <div class="quote-container">
+                        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                        <p id="motivational-quote" class="quote-text">"The expert in anything was once a beginner."</p>
+                        <div class="quote-author">— Helen Hayes</div>
+                        <button id="new-quote-btn" class="quote-refresh" aria-label="New quote">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">Weekly Goal Progress</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="weekly-progress" style="width: 35%"></div>
+                            <div class="progress-text">35%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Quick Actions Bar -->
+            <div class="quick-actions">
+                <button class="quick-btn" id="start-timer-btn" title="Focus Timer">
+                    <i class="fas fa-stopwatch"></i>
+                    <span>Focus Session</span>
+                </button>
+                <button class="quick-btn" id="export-btn" title="Export Plan">
+                    <i class="fas fa-file-export"></i>
+                    <span>Export Plan</span>
+                </button>
+                <button class="quick-btn" id="backup-btn" title="Backup Data">
+                    <i class="fas fa-cloud-download-alt"></i>
+                    <span>Backup</span>
+                </button>
+                <button class="quick-btn" id="restore-btn" title="Restore Data">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Restore</span>
+                </button>
+                <div class="quick-stats">
+                    <span><i class="fas fa-book"></i> <span id="subjects-count">0</span> Subjects</span>
+                    <span><i class="fas fa-calendar-alt"></i> <span id="days-count">0</span> Study Days</span>
+                </div>
+            </div>
+
+            <!-- Input Section -->
+            <section class="input-section card">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus-circle"></i> Add New Subject</h2>
+                    <div class="daily-hours-control">
+                        <label>
+                            <i class="fas fa-clock"></i> Daily Study Hours:
+                            <input type="number" id="daily-hours" min="0.5" max="12" step="0.5" value="3">
+                        </label>
+                        <div class="hours-slider">
+                            <input type="range" min="0.5" max="12" step="0.5" value="3" class="slider" id="hours-range">
+                        </div>
+                    </div>
+                </div>
+                <form id="subject-form" class="subject-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label><i class="fas fa-graduation-cap"></i> Subject Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-book"></i>
+                                <input type="text" id="subject-name" placeholder="E.G., Quantum Physics, Computer Science " required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-chart-line"></i> Difficulty Level</label>
+                            <div class="difficulty-selector">
+                                <button type="button" class="difficulty-btn active" data-level="easy">
+                                    <i class="fas fa-seedling"></i> Easy
+                                </button>
+                                <button type="button" class="difficulty-btn" data-level="medium">
+                                    <i class="fas fa-tree"></i> Medium
+                                </button>
+                                <button type="button" class="difficulty-btn" data-level="hard">
+                                    <i class="fas fa-mountain"></i> Hard
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar-day"></i> Exam Date</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-calendar"></i>
+                                <input type="date" id="exam-date" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-plus"></i> Add Subject
+                        </button>
+                        <button type="button" id="generate-plan-btn" class="btn btn-accent btn-lg">
+                            <i class="fas fa-magic"></i> Generate Smart Plan
+                        </button>
+                        <button type="button" id="ai-suggest-btn" class="btn btn-ai btn-lg">
+                            <i class="fas fa-robot"></i> AI Study Suggestions
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Subjects Section -->
+            <section class="subjects-section card">
+                <div class="section-header">
+                    <h2><i class="fas fa-book-open"></i> My Subjects</h2>
+                    <div class="section-actions">
+                        <button id="clear-subjects-btn" class="btn btn-secondary">
+                            <i class="fas fa-trash-alt"></i> Clear All
+                        </button>
+                        <div class="view-toggle">
+                            <button class="view-btn active" data-view="grid">
+                                <i class="fas fa-th-large"></i>
+                            </button>
+                            <button class="view-btn" data-view="list">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="subjects-container" class="subjects-grid">
+                    <!-- Subjects will be dynamically inserted here -->
+                    <div class="empty-state">
+                        <div class="empty-icon">📚</div>
+                        <h3>No Subjects Added Yet</h3>
+                        <p>Add your first subject to begin creating your personalized study plan</p>
+                        <div class="empty-illustration">
+                            <div class="book-stack">
+                                <div class="book"></div>
+                                <div class="book"></div>
+                                <div class="book"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Study Plan Section -->
+            <section class="plan-section card">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-check"></i> Your Smart Study Plan</h2>
+                    <div class="section-actions">
+                        <button id="reset-plan-btn" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Regenerate Plan
+                        </button>
+                        <div class="plan-view-toggle">
+                            <button class="plan-view-btn active" data-view="daily">
+                                <i class="fas fa-calendar-day"></i> Daily
+                            </button>
+                            <button class="plan-view-btn" data-view="weekly">
+                                <i class="fas fa-calendar-week"></i> Weekly
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="plan-toolbar">
+                    <div class="date-navigation">
+                        <button id="prev-period" class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                        <div id="current-period" class="period-label">Today - June 15, 2026</div>
+                        <button id="next-period" class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="filter-controls">
+                        <select id="subject-filter">
+                            <option value="all">All Subjects</option>
+                        </select>
+                        <button id="show-completed" class="toggle-btn active">
+                            <i class="fas fa-check-square"></i> Show Completed
+                        </button>
+                    </div>
+                </div>
+                <div id="study-plan-container" class="study-plan-grid">
+                    <!-- Study plan will be dynamically inserted here -->
+                    <div class="empty-state">
+                        <div class="empty-icon">🚀</div>
+                        <h3>Ready to Generate Your Plan</h3>
+                        <p>Add subjects and click "Generate Smart Plan" to create your personalized study schedule</p>
+                        <button id="generate-plan-prompt" class="btn btn-accent btn-lg">
+                            <i class="fas fa-bolt"></i> Generate Study Plan
+                        </button>
+                        <div class="features-showcase">
+                            <div class="feature-item">
+                                <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                                <div class="feature-text">AI-Powered scheduling that adapts to your learning pace</div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                                <div class="feature-text">100% offline - your data never leaves your device</div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+                                <div class="feature-text">Visual progress tracking with completion analytics</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Analytics Section -->
+            <section class="analytics-section card">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> Study Analytics</h2>
+                    <div class="section-actions">
+                        <button id="refresh-analytics" class="btn btn-secondary">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Subject Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="subject-chart" width="300" height="200"></canvas>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Weekly Progress</h3>
+                        <div class="chart-container">
+                            <canvas id="progress-chart" width="300" height="200"></canvas>
+                        </div>
+                    </div>
+                    <div class="analytics-card full-width">
+                        <h3>Focus Timeline</h3>
+                        <div class="timeline-container">
+                            <div class="timeline-bar">
+                                <div class="timeline-segment" style="width: 15%; background: var(--easy-color)"></div>
+                                <div class="timeline-segment" style="width: 25%; background: var(--medium-color)"></div>
+                                <div class="timeline-segment" style="width: 30%; background: var(--hard-color)"></div>
+                                <div class="timeline-segment" style="width: 30%; background: var(--accent-color)"></div>
+                            </div>
+                            <div class="timeline-legend">
+                                <span><i class="fas fa-seedling"></i> Easy Subjects</span>
+                                <span><i class="fas fa-tree"></i> Medium Subjects</span>
+                                <span><i class="fas fa-mountain"></i> Hard Subjects</span>
+                                <span><i class="fas fa-star"></i> Review Sessions</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Ace My Study</h3>
+                    <p>An intelligent offline study planner. Your data stays on your device - forever private.</p>
+                    <div class="footer_badges">
+                        <span class="badge offline-badge"><i class="fas fa-wifi-slash"></i> 100% Offline</span>
+                        <span class="badge privacy-badge"><i class="fas fa-lock"></i> Privacy First</span>
+                       
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" id="how-to-use"><i class="fas fa-question-circle"></i> How to Use</a></li>
+                        <li><a href="#" id="tips-tricks"><i class="fas fa-lightbulb"></i> Study Tips</a></li>
+                        <li><a href="#" id="keyboard-shortcuts"><i class="fas fa-keyboard"></i> Keyboard Shortcuts</a></li>
+                        <li><a href="#" id="about-app"><i class="fas fa-info-circle"></i> About Ace My Study Pro</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Study Resources</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-book"></i> Effective Study Techniques</a></li>
+                        <li><a href="#"><i class="fas fa-brain"></i> Memory Improvement Tips</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Time Management Strategies</a></li>
+                        <li><a href="#"><i class="fas fa-leaf"></i> Study-Life Balance Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect & Support</h3>
+                    <div class="social-links">
+                          <a href="https://www.linkedin.com/in/soumyajeet-mondal-84220a202?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-icon linkedin">
+                            <i class="fab fa-linkedin-in"></i>
+                        <a href="https://www.instagram.com/sjm____18?igsh=Z2FpN21ua2N2czkz&utm_source=ig_contact_invite" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://github.com/Sjm2006" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                         <a href="mailto:soumyajitmondal511@gmail.com" class="social-icon email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                   
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <button id="reset-all-btn" class="btn btn-danger footer-btn">
+                    <i class="fas fa-exclamation-triangle"></i> Reset Entire Planner
+                </button>
+                <div class="copyright">
+                    &copy; 2026 Ace My Study. All rights reserved. 
+                    • Designed & Developed by Soumyajeet
+                    <span class="storage-notice">Your data is securely stored in your browser's LocalStorage</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- AI Suggestions Modal -->
+    <div id="ai-modal" class="ai-modal-overlay">
+        <div class="ai-modal">
+            <div class="ai-modal-header">
+                <h2><i class="fas fa-robot"></i> AI Study Suggestions</h2>
+                <button class="ai-modal-close" id="ai-modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="ai-modal-content" id="ai-modal-content">
+                <!-- Content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
